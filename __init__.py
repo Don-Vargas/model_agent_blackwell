@@ -1,0 +1,1 @@
+"""Model Agent — local runtime provisioner for the inference VM."""

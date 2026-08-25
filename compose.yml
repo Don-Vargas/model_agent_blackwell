@@ -1,0 +1,23 @@
+services:
+  model-agent-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: local/model-agent:latest
+    container_name: model-agent-api
+    restart: unless-stopped
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8500
+    ports:
+      - "8500:8500"
+    env_file:
+      - .env
+    volumes:
+      - /opt/models:/opt/models
+      - ./app:/app/app
+    networks:
+      - gpu_panel_net
+
+networks:
+  gpu_panel_net:
+    name: gpu_control_panel_default
+    external: true
